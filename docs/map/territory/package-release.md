@@ -22,11 +22,13 @@ From reading the files:
 - CI does not run `dart format`. The tree is formatted locally with Dart 3.11.5. Sibling `flutter_example_template` measured other SDKs' formatters rewriting files, so a format gate goes red on whichever leg's SDK disagrees. Run it locally.
 - Dependabot watches pub in two directories (`.github/dependabot.yml`). The root runs weekly with `versioning-strategy: increase-if-necessary`, one PR per dependency. The root `pubspec.lock` is gitignored, as a library's should be, so the only thing to update is the constraint. A PR opens only when a release falls outside the caret, and at `0.x` every minor release does. Such a PR raises the floor for consumers, so each is a separate release decision. `/example` runs weekly with every dependency grouped into one PR: its `pubspec.lock` is committed, and nothing ships from it.
 - Every entry labels its PRs `needs-triage`, which already exists in the repo. Nothing creates the label. A third entry watches the workflow's actions monthly, grouped into one PR, like the siblings that have workflows.
+- **Publishing is a tag push, approved in GitHub.** Pushing a `v<version>` tag runs `.github/workflows/publish.yml`, which waits for approval in the GitHub environment `pub.dev` and then runs `flutter pub publish --force` with the OIDC token `dart-lang/setup-dart` fetches, on Flutter stable. pub.dev accepts the upload only because its admin page names this repository, the tag pattern `v{{version}}` and that environment, and only when `pubspec.yaml`'s `version` equals the tag's (dart.dev "Automated publishing", read 2026-12-10). The tag push asks for a publish; approving the run is the publish.
 
 ## Code
 - `pubspec.yaml`, `CHANGELOG.md`, `README.md`, `LICENSE`, `analysis_options.yaml`, `.pubignore`
 - `lib/just_color_picker.dart` — the exported surface
 - `.github/dependabot.yml`, `.github/workflows/ci.yml`
+- `.github/workflows/publish.yml`
 
 ## Reference behaviour
 **None.**
