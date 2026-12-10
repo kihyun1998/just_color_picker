@@ -30,3 +30,4 @@ migrate_working_dir/
 # Repository docs for maintainers and agents
 docs/
 CLAUDE.md
+AGENTS.md
